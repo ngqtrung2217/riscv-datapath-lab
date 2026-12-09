@@ -1,53 +1,34 @@
 import { Panel } from "@/components/Panel";
 import { ANSWER_NOTE, ANSWER_OPS, CONTROL_ROWS } from "@/lib/answer-tables";
-import type { StepTrace } from "@/lib/simulator";
+import type { Op } from "@/lib/isa";
 
 interface SignalTableProps {
-  trace: StepTrace | null;
+  op: Op;
   hideValues: boolean;
 }
 
-export function SignalTable({ trace, hideValues }: SignalTableProps) {
-  const currentOp = trace?.decoded.op ?? null;
+export function SignalTable({ op, hideValues }: SignalTableProps) {
+  const index = ANSWER_OPS.indexOf(op);
 
   return (
     <Panel
       title="Tín hiệu điều khiển"
-      hint={currentOp ? `Lệnh hiện tại: ${currentOp}` : "Chưa chạy lệnh"}
+      hint={`Lệnh: ${op}`}
       className="panel-signals"
     >
       <p className="formula-line mono">PCSrc = Branch AND Zero</p>
-      <div className="table-wrap">
-        <table className="signal-table answer-table">
-          <thead>
-            <tr>
-              <th>Tín hiệu</th>
-              {ANSWER_OPS.map((op) => (
-                <th key={op} className={op === currentOp ? "is-current" : ""}>
-                  {op}
-                </th>
-              ))}
+      <table className="answer-vertical">
+        <tbody>
+          {CONTROL_ROWS.map((row) => (
+            <tr key={row.key}>
+              <th scope="row">{row.label}</th>
+              <td className="mono">
+                {hideValues ? "?" : row.values[index]}
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {CONTROL_ROWS.map((row) => (
-              <tr key={row.key}>
-                <th scope="row">{row.label}</th>
-                {row.values.map((value, index) => (
-                  <td
-                    key={`${row.key}-${ANSWER_OPS[index]}`}
-                    className={`mono${
-                      ANSWER_OPS[index] === currentOp ? " is-current" : ""
-                    }`}
-                  >
-                    {hideValues ? "?" : value}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
       <p className="muted small-note">{ANSWER_NOTE}</p>
     </Panel>
   );

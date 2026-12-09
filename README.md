@@ -49,9 +49,10 @@ Kết quả 4 chu kỳ đầu: `x6 = 12`, `Mem[0x1001200C] = 12`, `x4 = 14`,
 - **Giao diện gọn trong một màn hình** trên desktop: sơ đồ lớn bên trái, panel
   bên phải chia tab *Lời giải / Chương trình / Tín hiệu / Giá trị / Thanh ghi /
   Bộ nhớ*; có nút **Toàn màn hình** cho sơ đồ (Esc để thoát).
-- Tab **Tín hiệu** và **Giá trị** là bảng đáp án tĩnh cho câu 2, dùng `X` cho
-  các giá trị không xét (don't care) và ghi chú khi bộ nhớ/thanh ghi không hoạt
-  động.
+- Tab **Tín hiệu** và **Giá trị** là bảng đáp án tĩnh cho câu 2; chọn lệnh
+  `lw/sw/or/beq` ở đầu tab (nút có chấm xanh là lệnh đang chạy). Bảng xếp dọc
+  để không phải cuộn ngang; dùng `X` cho don't care và ghi chú khi bộ nhớ/thanh
+  ghi không hoạt động.
 - Sửa `x5`, `x9`, word tại `x9 - 4` trước khi chạy; `x9` phải là bội số của 4.
   `x0` luôn bằng 0. Reset không xoá dữ liệu đã sửa; "Khôi phục đề" trả về đề bài.
 - Bảng tín hiệu điều khiển 7 tín hiệu + ALU control, Zero, PCSrc; bảng so sánh

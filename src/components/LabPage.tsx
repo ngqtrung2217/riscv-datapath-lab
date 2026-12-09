@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Datapath } from "@/components/Datapath";
+import { InstructionPicker } from "@/components/InstructionPicker";
 import { MemoryPanel } from "@/components/MemoryPanel";
 import { NarrationPanel } from "@/components/NarrationPanel";
 import { Panel } from "@/components/Panel";
@@ -9,6 +10,7 @@ import { ProgramPanel } from "@/components/ProgramPanel";
 import { RegisterPanel } from "@/components/RegisterPanel";
 import { SignalTable } from "@/components/SignalTable";
 import { ValuesTable } from "@/components/ValuesTable";
+import type { Op } from "@/lib/isa";
 import { MAX_STEPS } from "@/lib/simulator";
 import { SPEEDS, useSimulator } from "@/hooks/useSimulator";
 
@@ -32,6 +34,7 @@ const TABS: { key: TabKey; label: string }[] = [
 export function LabPage() {
   const sim = useSimulator();
   const [tab, setTab] = useState<TabKey>("narration");
+  const [answerOp, setAnswerOp] = useState<Op>("lw");
   const datapathRef = useRef<HTMLElement | null>(null);
 
   async function toggleFullscreen() {
@@ -279,14 +282,25 @@ export function LabPage() {
             ) : null}
 
             {tab === "signals" ? (
-              <SignalTable trace={trace} hideValues={sim.hideValues} />
+              <>
+                <InstructionPicker
+                  value={answerOp}
+                  currentOp={trace?.decoded.op ?? null}
+                  onChange={setAnswerOp}
+                />
+                <SignalTable op={answerOp} hideValues={sim.hideValues} />
+              </>
             ) : null}
 
             {tab === "values" ? (
-              <ValuesTable
-                hideValues={sim.hideValues}
-                currentOp={trace?.decoded.op ?? null}
-              />
+              <>
+                <InstructionPicker
+                  value={answerOp}
+                  currentOp={trace?.decoded.op ?? null}
+                  onChange={setAnswerOp}
+                />
+                <ValuesTable op={answerOp} hideValues={sim.hideValues} />
+              </>
             ) : null}
 
             {tab === "registers" ? (

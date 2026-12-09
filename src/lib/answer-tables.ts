@@ -64,11 +64,13 @@ export const CONTROL_ROWS: AnswerRow[] = [
   },
   {
     key: "aluInput",
-    label: "Instruction [30,14-12] (bit30, funct3)",
+    label: "Instruction [30,14-12]",
     values: DECODED.map((d) => {
       const bit30 = (d.word >>> 30) & 1;
       const funct3 = bin(d.funct3, 3);
-      return d.op === "or" ? `${bit30},${funct3}` : `X,${funct3}`;
+      return d.op === "or"
+        ? `${bit30},${funct3}`
+        : `${bit30},${funct3} (X,${funct3})`;
     }),
   },
   {
@@ -109,72 +111,117 @@ export const DATAPATH_ROWS: AnswerRow[] = [
   },
   {
     key: "rs1",
-    label: "Read reg 1 [19-15]",
+    label: "Read register 1 (Inst [19-15])",
     values: ["01001 (x9)", "01001 (x9)", "00101 (x5)", "00100 (x4)"],
   },
   {
     key: "rs2",
-    label: "Read reg 2 [24-20]",
+    label: "Read register 2 (Inst [24-20])",
     values: ["11100 (x28)", "00110 (x6)", "00110 (x6)", "00100 (x4)"],
   },
   {
     key: "rd",
-    label: "Write reg [11-7]",
-    values: ["00110 (x6)", "01000 (x8)", "00100 (x4)", "10101 (x21)"],
+    label: "Write register (Inst [11-7])",
+    values: ["00110 (x6)", "01000 (x8 - X)", "00100 (x4)", "10101 (x21 - X)"],
   },
   {
     key: "rd1",
     label: "Read data 1",
-    values: ["0x10012004", "0x10012004", "0x00000006", "0x0000000E"],
+    values: [
+      "0x10012004",
+      "0x10012004",
+      "6 (0x00000006)",
+      "14 (0x0000000E)",
+    ],
   },
   {
     key: "rd2",
     label: "Read data 2",
-    values: ["X", "0x0000000C", "0x0000000C", "0x0000000E"],
+    values: [
+      "Không xác định (X)",
+      "12 (0x0000000C)",
+      "12 (0x0000000C)",
+      "14 (0x0000000E)",
+    ],
   },
   {
     key: "imm",
-    label: "Imm Gen",
-    values: ["0xFFFFFFFC", "0x00000008", "X", "0xFFFFFFF4"],
+    label: "Imm Gen (đầu ra mở rộng dấu)",
+    values: [
+      "-4 (0xFFFFFFFC)",
+      "8 (0x00000008)",
+      "Không xét (X)",
+      "-12 (0xFFFFFFF4)",
+    ],
   },
   {
     key: "addsum",
-    label: "Add Sum (địa chỉ nhánh)",
-    values: ["0x00400FFC", "0x0040100C", "X", "0x00401000"],
+    label: "Add Sum (địa chỉ đích nhánh)",
+    values: ["0x00400FFC", "0x0040100C", "Không xét (X)", "0x00401000"],
   },
   {
     key: "aluSrc",
-    label: "Mux ALUSrc (vào ALU)",
-    values: ["0xFFFFFFFC", "0x00000008", "0x0000000C", "0x0000000E"],
+    label: "Đầu ra Mux ALUSrc (vào ALU)",
+    values: [
+      "-4 (0xFFFFFFFC)",
+      "8 (0x00000008)",
+      "12 (0x0000000C)",
+      "14 (0x0000000E)",
+    ],
   },
   {
     key: "alu",
     label: "ALU result",
-    values: ["0x10012000", "0x1001200C", "0x0000000E", "0x00000000"],
+    values: [
+      "0x10012000",
+      "0x1001200C",
+      "14 (0x0000000E)",
+      "0 (0x00000000)",
+    ],
   },
   {
     key: "memAddr",
     label: "Data memory: Address",
-    values: ["0x10012000", "0x1001200C", "0x0000000E", "0x00000000"],
+    values: [
+      "0x10012000",
+      "0x1001200C",
+      "0x0000000E (không hiệu lực)",
+      "0x00000000 (không hiệu lực)",
+    ],
   },
   {
     key: "memWrite",
     label: "Data memory: Write data",
-    values: ["X", "0x0000000C", "0x0000000C", "0x0000000E"],
+    values: [
+      "Không xác định (không ghi)",
+      "12 (0x0000000C)",
+      "12 (không ghi)",
+      "14 (không ghi)",
+    ],
   },
   {
     key: "memRead",
     label: "Data memory: Read data",
-    values: ["0x0000000C", "X", "X", "X"],
+    values: [
+      "12 (0x0000000C)",
+      "Không xét (X)",
+      "Không xét (X)",
+      "Không xét (X)",
+    ],
   },
   {
     key: "writeData",
-    label: "Registers: Write data",
-    values: ["0x0000000C", "X", "0x0000000E", "X"],
+    label: "Registers: Write data (Mux MemtoReg)",
+    values: [
+      "12 (0x0000000C)",
+      "Không xét (không ghi)",
+      "14 (0x0000000E)",
+      "Không xét (không ghi)",
+    ],
   },
   {
     key: "nextPc",
-    label: "PC kế tiếp (Mux PCSrc)",
+    label: "PC kế tiếp (đầu ra Mux PCSrc)",
     values: ["0x00401004", "0x00401008", "0x0040100C", "0x00401000"],
   },
 ];
