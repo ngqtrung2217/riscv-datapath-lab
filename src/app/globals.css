@@ -1322,6 +1322,7 @@ kbd {
 .page-footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
   flex-wrap: wrap;
   flex: none;
@@ -1330,6 +1331,26 @@ kbd {
   border-top: 1px solid var(--border);
   font-size: 10.5px;
   color: var(--muted);
+}
+
+.footer-author {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.footer-author a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-author a:hover {
+  text-decoration: underline;
 }
 
 /* -------------------------------- responsive ------------------------------- */

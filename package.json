@@ -2,7 +2,7 @@
   "name": "riscv-datapath-lab",
   "version": "0.1.0",
   "private": true,
-  "author": "Nguyễn Quang Trung (202516277)",
+  "author": "Nguyễn Quang Trung (202516277) <work.trungnq@gmail.com>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

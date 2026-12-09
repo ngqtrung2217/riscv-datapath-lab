@@ -309,8 +309,8 @@ export function LabPage() {
           <kbd>A</kbd> tự chạy · <kbd>R</kbd> đặt lại · <kbd>H</kbd> ôn tập
         </span>
         <span className="footer-author">
-          Mô phỏng datapath đơn chu kỳ · RV32I · Nguyễn Quang Trung —
-          202516277
+          Nguyễn Quang Trung · 202516277 ·{" "}
+          <a href="mailto:work.trungnq@gmail.com">work.trungnq@gmail.com</a>
         </span>
       </footer>
     </div>
