@@ -308,7 +308,10 @@ export function LabPage() {
           <kbd>Space</kbd>/<kbd>→</kbd> bước · <kbd>←</kbd> lùi ·{" "}
           <kbd>A</kbd> tự chạy · <kbd>R</kbd> đặt lại · <kbd>H</kbd> ôn tập
         </span>
-        <span>Mô phỏng datapath đơn chu kỳ · RV32I</span>
+        <span className="footer-author">
+          Mô phỏng datapath đơn chu kỳ · RV32I · Nguyễn Quang Trung —
+          202516277
+        </span>
       </footer>
     </div>
   );

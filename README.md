@@ -1,5 +1,7 @@
 # RISC-V Datapath Lab — Bài tập Chương 5 (IT3030)
 
+**Tác giả:** Nguyễn Quang Trung — MSSV **202516277** · HUST IT3030
+
 Web mô phỏng tương tác **datapath RISC-V đơn chu kỳ** cho bài tập Chương 5:
 dịch 4 lệnh `lw / sw / or / beq` sang mã máy và lần theo giá trị, tín hiệu
 điều khiển trên sơ đồ.
