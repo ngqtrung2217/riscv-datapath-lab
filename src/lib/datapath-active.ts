@@ -48,20 +48,18 @@ export interface ControlBadgeSpec {
 export const VALUE_LABELS: ValueLabelSpec[] = [
   { id: "pc", x: 24, y: 444, anchor: "start", source: "pc", wire: "pc.spine" },
   { id: "instr", x: 155, y: 248, anchor: "start", source: "instruction", wire: "instr.opcode" },
-  { id: "rd1", x: 648, y: 292, anchor: "start", source: "readData1", wire: "regs.rd1" },
-  { id: "rd2", x: 648, y: 332, anchor: "start", source: "readData2", wire: "regs.rd2" },
+  { id: "rd1", x: 648, y: 286, anchor: "start", source: "readData1", wire: "regs.rd1" },
+  { id: "rd2", x: 648, y: 326, anchor: "start", source: "readData2", wire: "regs.rd2" },
   { id: "imm", x: 604, y: 646, anchor: "start", source: "imm", wire: "imm.alu" },
   { id: "immBranch", x: 604, y: 646, anchor: "start", source: "imm", wire: "imm.addsum" },
   { id: "alu", x: 800, y: 472, anchor: "end", source: "aluResult", wire: "alu.out.wb" },
   { id: "alubeq", x: 760, y: 455, anchor: "start", source: "aluResult", wire: "zero" },
-  { id: "addr", x: 846, y: 296, anchor: "end", source: "memAddress", wire: "alu.out.addr" },
-  { id: "memrd", x: 1024, y: 290, anchor: "start", source: "memReadData", wire: "dmem.rd" },
+  { id: "addr", x: 852, y: 262, anchor: "start", source: "memAddress", wire: "alu.out.addr" },
+  { id: "memrd", x: 1026, y: 254, anchor: "start", source: "memReadData", wire: "dmem.rd" },
   { id: "wb", x: 700, y: 756, anchor: "start", source: "writeData", wire: "wb" },
   { id: "pc4", x: 262, y: 38, anchor: "start", source: "pcPlus4", wire: "add4.out" },
   { id: "target", x: 736, y: 86, anchor: "start", source: "branchTarget", wire: "addsum.out" },
   { id: "nextpc", x: 946, y: 60, anchor: "start", source: "nextPc", wire: "pc.muxout" },
-  { id: "zeroval", x: 846, y: 232, anchor: "start", source: "zero", wire: "zero" },
-  { id: "pcsrcval", x: 900, y: 214, anchor: "start", source: "pcsrc", wire: "and.out" },
 ];
 
 export const CONTROL_BADGES: ControlBadgeSpec[] = [

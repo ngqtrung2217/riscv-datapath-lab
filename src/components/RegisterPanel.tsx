@@ -68,7 +68,6 @@ export function RegisterPanel({
         <button
           type="button"
           className="btn btn-ghost btn-small"
-          disabled={!canEdit}
           onClick={() => onSeedChange(DEFAULT_SEED)}
         >
           Khôi phục đề

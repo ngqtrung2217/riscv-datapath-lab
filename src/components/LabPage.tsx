@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Datapath } from "@/components/Datapath";
 import { MemoryPanel } from "@/components/MemoryPanel";
 import { NarrationPanel } from "@/components/NarrationPanel";
@@ -11,8 +11,32 @@ import { SignalTable } from "@/components/SignalTable";
 import { MAX_STEPS } from "@/lib/simulator";
 import { SPEEDS, useSimulator } from "@/hooks/useSimulator";
 
+type TabKey = "narration" | "program" | "signals" | "registers" | "memory";
+
+const TABS: { key: TabKey; label: string }[] = [
+  { key: "narration", label: "Lời giải" },
+  { key: "program", label: "Chương trình" },
+  { key: "signals", label: "Tín hiệu" },
+  { key: "registers", label: "Thanh ghi" },
+  { key: "memory", label: "Bộ nhớ" },
+];
+
 export function LabPage() {
   const sim = useSimulator();
+  const [tab, setTab] = useState<TabKey>("narration");
+  const datapathRef = useRef<HTMLElement | null>(null);
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await datapathRef.current?.requestFullscreen();
+      }
+    } catch {
+      // Trình duyệt có thể chặn fullscreen; bỏ qua.
+    }
+  }
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -57,13 +81,15 @@ export function LabPage() {
   return (
     <div className="app-shell">
       <header className="page-header">
-        <div className="eyebrow">
-          TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI · IT3030 — KIẾN TRÚC MÁY TÍNH
+        <div className="header-main">
+          <div className="eyebrow">
+            TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI · IT3030 — KIẾN TRÚC MÁY TÍNH
+          </div>
+          <h1>Đường dẫn dữ liệu RISC-V đơn chu kỳ</h1>
         </div>
-        <h1>Đường dẫn dữ liệu RISC-V đơn chu kỳ</h1>
         <p className="subtitle">
           Bài tập Chương 5 · <span className="mono">lw / sw / or / beq</span> ·
-          RV32I · mỗi bước là một chu kỳ
+          RV32I
         </p>
       </header>
 
@@ -149,10 +175,38 @@ export function LabPage() {
       </div>
 
       <main className="lab-main">
-        <section className="datapath-section">
+        <section className="datapath-column" ref={datapathRef}>
           <Panel
             title="Sơ đồ datapath"
-            hint="Đường sáng = đường đi dữ liệu của lệnh đang chạy"
+            hint={
+              <span className="panel-hint-row">
+                {trace ? (
+                  <span className="mono">{trace.decoded.asm}</span>
+                ) : (
+                  <span>Đường sáng = dữ liệu đang chạy</span>
+                )}
+                <span className="legend-chip">
+                  <i className="legend-swatch" />
+                  dữ liệu
+                </span>
+                <span className="legend-chip">
+                  <i className="legend-swatch control" />
+                  điều khiển
+                </span>
+                <span className="legend-chip">
+                  <i className="legend-swatch value">0x…</i>
+                  giá trị
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-small btn-ghost"
+                  onClick={toggleFullscreen}
+                  title="Bật/tắt toàn màn hình sơ đồ (Esc để thoát)"
+                >
+                  ⛶ Toàn màn hình
+                </button>
+              </span>
+            }
           >
             <Datapath
               trace={trace}
@@ -166,8 +220,7 @@ export function LabPage() {
           {sim.loopCount > 0 && !sim.hideValues ? (
             <div className="loop-banner">
               <b>beq x4, x4 luôn đúng</b> — PC đã quay về L1{" "}
-              {sim.loopCount} lần; chương trình lặp vô hạn. Bấm Bước để xem vòng
-              tiếp theo.
+              {sim.loopCount} lần; chương trình lặp vô hạn.
             </div>
           ) : null}
           {sim.index >= MAX_STEPS ? (
@@ -178,47 +231,76 @@ export function LabPage() {
           ) : null}
         </section>
 
-        <div className="panels-grid">
-          <div className="panel-col">
-            <ProgramPanel
-              currentPc={trace?.values.pc ?? sim.currentState.pc}
-              seed={sim.seed}
-            />
-            <SignalTable trace={trace} hideValues={sim.hideValues} />
+        <aside className="side-panel" aria-label="Các bảng chi tiết">
+          <div className="tab-bar" role="tablist" aria-label="Chọn bảng">
+            {TABS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                id={`tab-${item.key}`}
+                aria-selected={tab === item.key}
+                aria-controls="tab-panel"
+                className={`tab${tab === item.key ? " is-active" : ""}`}
+                onClick={() => setTab(item.key)}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
+          <div
+            className="tab-body"
+            id="tab-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${tab}`}
+          >
+            {tab === "narration" ? (
+              <NarrationPanel
+                trace={trace}
+                index={sim.index}
+                hideValues={sim.hideValues}
+                onReveal={sim.reveal}
+              />
+            ) : null}
 
-          <div className="panel-col">
-            <NarrationPanel
-              trace={trace}
-              index={sim.index}
-              hideValues={sim.hideValues}
-              onReveal={sim.reveal}
-            />
-          </div>
+            {tab === "program" ? (
+              <ProgramPanel
+                currentPc={trace?.values.pc ?? sim.currentState.pc}
+                seed={sim.seed}
+              />
+            ) : null}
 
-          <div className="panel-col">
-            <RegisterPanel
-              regs={sim.currentState.regs}
-              seed={sim.seed}
-              seedVersion={sim.seedVersion}
-              trace={trace}
-              canEdit={sim.canEdit}
-              hideValues={sim.hideValues}
-              onSeedChange={sim.setSeed}
-            />
-            <MemoryPanel
-              seed={sim.seed}
-              seedVersion={sim.seedVersion}
-              state={sim.currentState}
-              trace={trace}
-              canEdit={sim.canEdit}
-              hideValues={sim.hideValues}
-              onMemWordChange={(value) =>
-                sim.setSeed({ ...sim.seed, memWord: value })
-              }
-            />
+            {tab === "signals" ? (
+              <SignalTable trace={trace} hideValues={sim.hideValues} />
+            ) : null}
+
+            {tab === "registers" ? (
+              <RegisterPanel
+                regs={sim.currentState.regs}
+                seed={sim.seed}
+                seedVersion={sim.seedVersion}
+                trace={trace}
+                canEdit={sim.canEdit}
+                hideValues={sim.hideValues}
+                onSeedChange={sim.setSeed}
+              />
+            ) : null}
+
+            {tab === "memory" ? (
+              <MemoryPanel
+                seed={sim.seed}
+                seedVersion={sim.seedVersion}
+                state={sim.currentState}
+                trace={trace}
+                canEdit={sim.canEdit}
+                hideValues={sim.hideValues}
+                onMemWordChange={(value) =>
+                  sim.setSeed({ ...sim.seed, memWord: value })
+                }
+              />
+            ) : null}
           </div>
-        </div>
+        </aside>
       </main>
 
       <footer className="page-footer">

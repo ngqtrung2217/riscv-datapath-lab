@@ -36,6 +36,8 @@ export interface PortLabelSpec {
   y: number;
   text: string;
   anchor: "start" | "middle" | "end";
+  /** Nhãn phụ, ẩn ở chế độ vừa màn hình để đỡ rối. */
+  optional?: boolean;
 }
 
 export const CANVAS = { width: 1160, height: 800 };
@@ -63,19 +65,19 @@ export const AND_GATE = { id: "andGate", x: 700, y: 180, w: 50, h: 40 };
 
 export const PORTS: PortLabelSpec[] = [
   { x: 145, y: 304, text: "Read address", anchor: "end" },
-  { x: 445, y: 288, text: "Read register 1", anchor: "end" },
-  { x: 445, y: 328, text: "Read register 2", anchor: "end" },
-  { x: 445, y: 388, text: "Write register", anchor: "end" },
-  { x: 645, y: 310, text: "Read data 1", anchor: "start" },
-  { x: 645, y: 350, text: "Read data 2", anchor: "start" },
-  { x: 550, y: 510, text: "Write data", anchor: "start" },
-  { x: 845, y: 304, text: "Address", anchor: "end" },
-  { x: 894, y: 462, text: "Write data", anchor: "start" },
-  { x: 445, y: 666, text: "Instruction [31-0]", anchor: "end" },
-  { x: 652, y: 616, text: "ALUOp", anchor: "end" },
-  { x: 735, y: 620, text: "Instruction [30,14-12]", anchor: "middle" },
+  { x: 445, y: 288, text: "Read register 1", anchor: "end", optional: true },
+  { x: 445, y: 328, text: "Read register 2", anchor: "end", optional: true },
+  { x: 445, y: 388, text: "Write register", anchor: "end", optional: true },
+  { x: 645, y: 314, text: "Read data 1", anchor: "start", optional: true },
+  { x: 645, y: 354, text: "Read data 2", anchor: "start", optional: true },
+  { x: 550, y: 510, text: "Write data", anchor: "start", optional: true },
+  { x: 845, y: 304, text: "Address", anchor: "end", optional: true },
+  { x: 894, y: 462, text: "Write data", anchor: "start", optional: true },
+  { x: 445, y: 666, text: "Instruction [31-0]", anchor: "end", optional: true },
+  { x: 652, y: 616, text: "ALUOp", anchor: "end", optional: true },
+  { x: 735, y: 620, text: "Instruction [30,14-12]", anchor: "middle", optional: true },
   { x: 112, y: 120, text: "4", anchor: "end" },
-  { x: 816, y: 386, text: "Zero", anchor: "start" },
+  { x: 816, y: 386, text: "Zero", anchor: "start", optional: true },
 ];
 
 export const WIRES: WireSpec[] = [

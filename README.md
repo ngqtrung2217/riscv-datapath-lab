@@ -44,6 +44,9 @@ Kết quả 4 chu kỳ đầu: `x6 = 12`, `Mem[0x1001200C] = 12`, `x4 = 14`,
   cổng AND, Control.
 - **Bước / Tự chạy / Lùi / Đặt lại**; highlight đường đi dữ liệu và giá trị
   (hex) trên từng dây; badge tín hiệu điều khiển 0/1.
+- **Giao diện gọn trong một màn hình** trên desktop: sơ đồ lớn bên trái, panel
+  bên phải chia tab *Lời giải / Chương trình / Tín hiệu / Thanh ghi / Bộ nhớ*;
+  có nút **Toàn màn hình** cho sơ đồ (Esc để thoát).
 - Sửa `x5`, `x9`, word tại `x9 - 4` trước khi chạy; `x9` phải là bội số của 4.
   `x0` luôn bằng 0. Reset không xoá dữ liệu đã sửa; "Khôi phục đề" trả về đề bài.
 - Bảng tín hiệu điều khiển 7 tín hiệu + ALU control, Zero, PCSrc; bảng so sánh
@@ -53,6 +56,15 @@ Kết quả 4 chu kỳ đầu: `x6 = 12`, `Mem[0x1001200C] = 12`, `x4 = 14`,
 - **Chế độ ôn tập**: ẩn giá trị trên sơ đồ, bảng tín hiệu và lời giải; bấm
   "Hiện đáp án" để kiểm tra.
 - Cảnh báo vòng lặp vô hạn và bộ đếm số lần quay lại `L1`.
+
+## Hiệu ứng / trình bày
+
+- Đường dữ liệu đang hoạt động: xanh đậm, có xung chạy; khối đang dùng: nền
+  xanh nhạt + viền đậm; khối không dùng bị mờ.
+- Tín hiệu điều khiển: nét đứt đỏ, badge `Tên = 0/1`; giá trị trên dây: đỏ,
+  font mono, có nền trắng.
+- Chú thích màu ngay trên header sơ đồ; rê chuột lên khối để xem tooltip mô tả.
+- Tôn trọng `prefers-reduced-motion` (tắt xung chạy khi người dùng yêu cầu).
 
 ## Phím tắt
 

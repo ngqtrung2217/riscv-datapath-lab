@@ -23,6 +23,26 @@ interface DatapathProps {
   hideValues: boolean;
 }
 
+const BLOCK_TITLES: Record<string, string> = {
+  pc: "PC — Program Counter: địa chỉ lệnh đang được thực hiện",
+  imem: "Instruction memory: đọc lệnh 32-bit tại địa chỉ PC",
+  control: "Control: giải mã opcode và sinh 7 tín hiệu điều khiển",
+  regs: "Registers: 32 thanh ghi 32-bit, 2 cổng đọc và 1 cổng ghi",
+  immgen: "Imm Gen: mở rộng dấu immediate 12 bit thành 32 bit",
+  alucontrol: "ALU control: chọn phép ALU từ ALUOp, funct3 và funct7[5]",
+  alu: "ALU: tính toán và xuất tín hiệu Zero",
+  dmem: "Data memory: đọc/ghi word dữ liệu tại địa chỉ ALU result",
+  add4: "Add: tính PC + 4",
+  addsum: "Add: tính địa chỉ nhánh PC + immediate",
+};
+
+const MUX_TITLES: Record<string, string> = {
+  muxAluSrc: "Mux ALUSrc: 0 = Read data 2, 1 = immediate (Imm Gen)",
+  muxMemToReg:
+    "Mux MemtoReg: 0 = ALU result, 1 = dữ liệu đọc từ Data memory",
+  muxPc: "Mux PCSrc: 0 = PC + 4, 1 = địa chỉ nhánh (PC + imm)",
+};
+
 function formatValue(
   source: ValueSource,
   trace: StepTrace | null,
@@ -215,6 +235,7 @@ export function Datapath({ trace, state, hideValues }: DatapathProps) {
                 .filter(Boolean)
                 .join(" ")}
             >
+              <title>{BLOCK_TITLES[block.id] ?? block.label}</title>
               <rect
                 x={block.x}
                 y={block.y}
@@ -250,6 +271,7 @@ export function Datapath({ trace, state, hideValues }: DatapathProps) {
                 .filter(Boolean)
                 .join(" ")}
             >
+              <title>{MUX_TITLES[mux.id] ?? mux.id}</title>
               <path d={d} />
               <text
                 x={mux.x + mux.w / 2}
@@ -291,6 +313,7 @@ export function Datapath({ trace, state, hideValues }: DatapathProps) {
             .filter(Boolean)
             .join(" ")}
         >
+          <title>PCSrc = Branch AND Zero</title>
           <path
             d={`M ${AND_GATE.x} ${AND_GATE.y} L ${AND_GATE.x + AND_GATE.w * 0.55} ${AND_GATE.y} Q ${AND_GATE.x + AND_GATE.w * 1.05} ${AND_GATE.y + AND_GATE.h / 2} ${AND_GATE.x + AND_GATE.w * 0.55} ${AND_GATE.y + AND_GATE.h} L ${AND_GATE.x} ${AND_GATE.y + AND_GATE.h} Z`}
           />
@@ -303,7 +326,7 @@ export function Datapath({ trace, state, hideValues }: DatapathProps) {
             x={port.x}
             y={port.y}
             textAnchor={port.anchor}
-            className="dp-port"
+            className={`dp-port${port.optional ? " is-optional" : ""}`}
           >
             {port.text}
           </text>
