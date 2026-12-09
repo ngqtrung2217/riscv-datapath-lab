@@ -16,7 +16,7 @@ export function ProgramPanel({ currentPc, seed }: ProgramPanelProps) {
 
   return (
     <Panel
-      title="Chương trình"
+      title="Chương trình · Câu 1"
       hint="Bấm một lệnh để xem phân rã bit"
       className="panel-program"
     >
@@ -30,6 +30,15 @@ export function ProgramPanel({ currentPc, seed }: ProgramPanelProps) {
         </div>
         <div className="given-line muted">
           Bắt đầu tại <span className="mono">0x00401000</span>
+        </div>
+        <div className="given-questions">
+          <div>
+            <b>Câu 1:</b> mã máy + địa chỉ của từng lệnh
+          </div>
+          <div>
+            <b>Câu 2:</b> giá trị địa chỉ, dữ liệu, tín hiệu điều khiển khi
+            thực hiện từng lệnh
+          </div>
         </div>
       </div>
 
