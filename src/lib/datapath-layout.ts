@@ -52,7 +52,7 @@ export const BLOCKS: BlockSpec[] = [
   { id: "alu", x: 710, y: 300, w: 100, h: 130, label: "ALU", rx: 4 },
   { id: "dmem", x: 850, y: 270, w: 170, h: 180, label: "Data memory", rx: 4 },
   { id: "add4", x: 150, y: 70, w: 80, h: 64, label: "Add", rx: 4 },
-  { id: "addsum", x: 640, y: 70, w: 90, h: 64, label: "Add", rx: 4 },
+  { id: "addsum", x: 640, y: 70, w: 90, h: 64, label: "Add Sum", rx: 4 },
 ];
 
 export const MUXES: MuxSpec[] = [

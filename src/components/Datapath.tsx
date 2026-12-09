@@ -33,7 +33,7 @@ const BLOCK_TITLES: Record<string, string> = {
   alu: "ALU: tính toán và xuất tín hiệu Zero",
   dmem: "Data memory: đọc/ghi word dữ liệu tại địa chỉ ALU result",
   add4: "Add: tính PC + 4",
-  addsum: "Add: tính địa chỉ nhánh PC + immediate",
+  addsum: "Add Sum: tính địa chỉ nhánh PC + immediate",
 };
 
 const MUX_TITLES: Record<string, string> = {

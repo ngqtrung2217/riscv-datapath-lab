@@ -294,7 +294,7 @@ export function bitFields(decoded: DecodedInstruction): BitField[] {
   const opcode = w & 0x7f;
   const opcodeField = field(
     "opcode",
-    "opcode",
+    "opcode [6-0]",
     7,
     opcode,
     `${bin(opcode, 7)} = 0x${opcode.toString(16).toUpperCase().padStart(2, "0")}`,
@@ -303,11 +303,11 @@ export function bitFields(decoded: DecodedInstruction): BitField[] {
 
   if (decoded.format === "R") {
     return [
-      field("funct7", "funct7", 7, (w >>> 25) & 0x7f, `${bin(decoded.funct7, 7)} = 0`, "funct7"),
-      field("rs2", "rs2", 5, decoded.rs2, `x${decoded.rs2} (${decoded.rs2})`, "rs2"),
-      field("rs1", "rs1", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
-      field("funct3", "funct3", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
-      field("rd", "rd", 5, decoded.rd, `x${decoded.rd} (${decoded.rd})`, "rd"),
+      field("funct7", "funct7 [31-25]", 7, (w >>> 25) & 0x7f, `${bin(decoded.funct7, 7)} = 0`, "funct7"),
+      field("rs2", "rs2 [24-20]", 5, decoded.rs2, `x${decoded.rs2} (${decoded.rs2})`, "rs2"),
+      field("rs1", "rs1 [19-15]", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
+      field("funct3", "funct3 [14-12]", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
+      field("rd", "rd [11-7]", 5, decoded.rd, `x${decoded.rd} (${decoded.rd})`, "rd"),
       opcodeField,
     ];
   }
@@ -323,9 +323,9 @@ export function bitFields(decoded: DecodedInstruction): BitField[] {
         `${decoded.imm} (${hex(decoded.imm)})`,
         "imm",
       ),
-      field("rs1", "rs1", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
-      field("funct3", "funct3", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
-      field("rd", "rd", 5, decoded.rd, `x${decoded.rd} (${decoded.rd})`, "rd"),
+      field("rs1", "rs1 [19-15]", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
+      field("funct3", "funct3 [14-12]", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
+      field("rd", "rd [11-7]", 5, decoded.rd, `x${decoded.rd} (${decoded.rd})`, "rd"),
       opcodeField,
     ];
   }
@@ -333,9 +333,9 @@ export function bitFields(decoded: DecodedInstruction): BitField[] {
   if (decoded.format === "S") {
     return [
       field("immHi", "imm[11:5]", 7, (w >>> 25) & 0x7f, "", "imm"),
-      field("rs2", "rs2", 5, decoded.rs2, `x${decoded.rs2} (${decoded.rs2})`, "rs2"),
-      field("rs1", "rs1", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
-      field("funct3", "funct3", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
+      field("rs2", "rs2 [24-20]", 5, decoded.rs2, `x${decoded.rs2} (${decoded.rs2})`, "rs2"),
+      field("rs1", "rs1 [19-15]", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
+      field("funct3", "funct3 [14-12]", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
       field("immLo", "imm[4:0]", 5, (w >>> 7) & 0x1f, "", "imm"),
       opcodeField,
     ];
@@ -344,9 +344,9 @@ export function bitFields(decoded: DecodedInstruction): BitField[] {
   return [
     field("imm12", "imm[12]", 1, (w >>> 31) & 1, "", "imm"),
     field("imm10_5", "imm[10:5]", 6, (w >>> 25) & 0x3f, "", "imm"),
-    field("rs2", "rs2", 5, decoded.rs2, `x${decoded.rs2} (${decoded.rs2})`, "rs2"),
-    field("rs1", "rs1", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
-    field("funct3", "funct3", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
+    field("rs2", "rs2 [24-20]", 5, decoded.rs2, `x${decoded.rs2} (${decoded.rs2})`, "rs2"),
+    field("rs1", "rs1 [19-15]", 5, decoded.rs1, `x${decoded.rs1} (${decoded.rs1})`, "rs1"),
+    field("funct3", "funct3 [14-12]", 3, decoded.funct3, funct3Meaning(decoded.op), "funct3"),
     field("imm4_1", "imm[4:1]", 4, (w >>> 8) & 0xf, "", "imm"),
     field("imm11", "imm[11]", 1, (w >>> 7) & 1, "", "imm"),
     opcodeField,
