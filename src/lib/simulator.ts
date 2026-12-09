@@ -33,7 +33,8 @@ export interface ControlSignals {
   regWrite: 0 | 1;
   memRead: 0 | 1;
   memWrite: 0 | 1;
-  memToReg: 0 | 1;
+  /** X = không xét (don't care) khi RegWrite = 0. */
+  memToReg: 0 | 1 | "X";
   aluSrc: 0 | 1;
   branch: 0 | 1;
   aluOp: AluOp;
@@ -58,7 +59,7 @@ export const CONTROL: Record<Op, ControlSignals> = {
     regWrite: 0,
     memRead: 0,
     memWrite: 1,
-    memToReg: 0,
+    memToReg: "X",
     aluSrc: 1,
     branch: 0,
     aluOp: "00",
@@ -80,7 +81,7 @@ export const CONTROL: Record<Op, ControlSignals> = {
     regWrite: 0,
     memRead: 0,
     memWrite: 0,
-    memToReg: 0,
+    memToReg: "X",
     aluSrc: 0,
     branch: 1,
     aluOp: "01",

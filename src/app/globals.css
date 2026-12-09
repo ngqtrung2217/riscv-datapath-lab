@@ -444,6 +444,58 @@ select {
   border-radius: 2px;
 }
 
+.tab-body > .panel + .panel {
+  margin-top: 8px;
+}
+
+.answer-table {
+  table-layout: fixed;
+  font-size: 10.5px;
+}
+
+.answer-table thead th:first-child {
+  width: 34%;
+}
+
+.answer-table th,
+.answer-table td {
+  padding: 2px 4px;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.answer-table tbody th {
+  font-size: 10.5px;
+}
+
+.values-table {
+  font-size: 9px;
+}
+
+.values-table thead th:first-child {
+  width: 27%;
+}
+
+.values-table tbody th {
+  width: 27%;
+  padding: 1px 3px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.values-table th,
+.values-table td {
+  line-height: 1.2;
+}
+
+.values-table td {
+  padding: 0 2px;
+  font-size: 9px;
+  white-space: nowrap;
+  word-break: normal;
+}
+
 /* --------------------------------- datapath -------------------------------- */
 
 .datapath-shell {

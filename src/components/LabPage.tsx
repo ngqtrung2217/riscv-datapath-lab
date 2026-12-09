@@ -8,15 +8,23 @@ import { Panel } from "@/components/Panel";
 import { ProgramPanel } from "@/components/ProgramPanel";
 import { RegisterPanel } from "@/components/RegisterPanel";
 import { SignalTable } from "@/components/SignalTable";
+import { ValuesTable } from "@/components/ValuesTable";
 import { MAX_STEPS } from "@/lib/simulator";
 import { SPEEDS, useSimulator } from "@/hooks/useSimulator";
 
-type TabKey = "narration" | "program" | "signals" | "registers" | "memory";
+type TabKey =
+  | "narration"
+  | "program"
+  | "signals"
+  | "values"
+  | "registers"
+  | "memory";
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "narration", label: "Lời giải" },
   { key: "program", label: "Chương trình" },
   { key: "signals", label: "Tín hiệu" },
+  { key: "values", label: "Giá trị" },
   { key: "registers", label: "Thanh ghi" },
   { key: "memory", label: "Bộ nhớ" },
 ];
@@ -272,6 +280,13 @@ export function LabPage() {
 
             {tab === "signals" ? (
               <SignalTable trace={trace} hideValues={sim.hideValues} />
+            ) : null}
+
+            {tab === "values" ? (
+              <ValuesTable
+                hideValues={sim.hideValues}
+                currentOp={trace?.decoded.op ?? null}
+              />
             ) : null}
 
             {tab === "registers" ? (
