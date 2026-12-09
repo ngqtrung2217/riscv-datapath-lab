@@ -309,8 +309,7 @@ export function LabPage() {
           <kbd>A</kbd> tự chạy · <kbd>R</kbd> đặt lại · <kbd>H</kbd> ôn tập
         </span>
         <span className="footer-author">
-          Nguyễn Quang Trung · 202516277 ·{" "}
-          <a href="mailto:work.trungnq@gmail.com">work.trungnq@gmail.com</a>
+          Nguyễn Quang Trung · 202516277
         </span>
       </footer>
     </div>

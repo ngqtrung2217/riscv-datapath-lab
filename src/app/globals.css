@@ -1343,16 +1343,6 @@ kbd {
   color: var(--navy);
 }
 
-.footer-author a {
-  color: var(--primary);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.footer-author a:hover {
-  text-decoration: underline;
-}
-
 /* -------------------------------- responsive ------------------------------- */
 
 @media (max-width: 1100px) {
